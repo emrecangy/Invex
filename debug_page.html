@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Device Catalog</title>
+</head>
+<body>
+    <h1>Debug Device Catalog</h1>
+    <div id="status">Loading...</div>
+    <div id="results"></div>
+    
+    <script>
+        // Test the API directly
+        fetch('/api/test-supabase')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('status').innerHTML = 'API Response: ' + data;
+            })
+            .catch(error => {
+                document.getElementById('status').innerHTML = 'API Error: ' + error.message;
+            });
+    </script>
+</body>
+</html>
